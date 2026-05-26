@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBGM - Make Your Fashion Dream</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- 1. RESET & VARIABLE WARNA --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --hijau-utama: #2d4231; /* Hijau Sage Tua/Emerald */
+            --hijau-muda: #f1f4f1;  /* Background Hijau Lembut */
+            --emas: #d4af37;        /* Warna Emas Elegan */
+            --putih: #ffffff;
+            --teks-gelap: #333333;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--hijau-muda);
+            color: var(--teks-gelap);
+            overflow: hidden; /* Dikunci saat splash screen aktif */
+        }
+
+        /* --- 2. LOGO PEMBUKAAN (SPLASH SCREEN) --- */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--putih);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .splash-box {
+            text-align: center;
+        }
+        .splash-logo {
+            width: 400px; /* Ukuran gambar pertama */
+            max-width: 85%;
+            height: auto;
+            opacity: 0;
+            transform: scale(0.95);
+            animation: fadeInUp 1.2s forwards ease-out;
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: scale(1); }
+        }
+        .fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* --- 3. HEADER & HERO SECTION --- */
+        header {
+            background-color: var(--putih);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--emas);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .logo-landscape {
+            width: 380px; /* Logo bentuk landscape */
+            max-width: 90%;
+            height: auto;
+            margin-bottom: 15px;
+        }
+        .tagline {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-style: italic;
+            color: var(--emas);
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+
+        /* --- 4. CONTAINER UTAMA --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+        }
+        .content-visible .container {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- 5. STYLE UNTUK KOLOM & GALERI --- */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--hijau-utama);
+            text-align: center;
+            margin: 40px 0 20px 0;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--emas);
+        }
+
+        /* Grid Gambar untuk Proses & Hasil */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        .image-card {
+            background-color: var(--putih);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: transform 0.3s ease;
+        }
+        .image-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--emas);
+        }
+        .image-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover; /* Gambar otomatis rapi terpotong */
+            display: block;
+        }
+        .image-card .caption {
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--hijau-utama);
+            font-size: 15px;
+        }
+
+        /* --- 6. KOLOM LINK LINK INTERAKTIF (MAPS, TIKTOK, WA) --- */
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .link-card {
+            background-color: var(--putih);
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--teks-gelap);
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+        }
+        .link-card i {
+            font-size: 45px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+        .link-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--hijau-utama);
+        }
+        .link-card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Efek Hover Khusus Masing-masing Kolom */
+        .card-maps:hover {
+            border-color: #ea4335;
+            background-color: #fff8f8;
+        }
+        .card-maps:hover i { color: #ea4335; transform: scale(1.1); }
+
+        .card-tiktok:hover {
+            border-color: #000000;
+            background-color: #f7f7f7;
+        }
+        .card-tiktok:hover i { color: #000000; transform: scale(1.1); }
+
+        .card-wa:hover {
+            border-color: #25d366;
+            background-color: #f4fbf6;
+        }
+        .card-wa:hover i { color: #25d366; transform: scale(1.1); }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            font-size: 13px;
+            color: #888;
+            border-top: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <div class="splash-box">
+            <img src="bbgm_kotak.png" alt="Logo Utama BBGM" class="splash-logo">
+        </div>
+    </div>
+
+
+    <header>
+        <img src="bbgm_landscape.png" alt="BBGM Landscape" class="logo-landscape">
+        <p class="tagline">"Make your fashion dream with BBGM"</p>
+    </header>
+
+
+    <div class="container">
+
+        <h2 class="section-title">Proses Produksi</h2>
+        <div class="image-grid">
+            <div class="image-card">
+                <img src="line cuting.png
+                " alt="Line Cuting">
+                <div class="caption">1. Line Cutting Dengan Panjang 11x2m</div>
+            </div>
+            <div class="image-card">
+                <img src="sewing.png" alt="Proses jahit">
+                <div class="caption">2. Line Sewing Dengan SDM yang berpengalaman</div>
+            </div>
+            <div class="image-card">
+                <img src="qc.png" alt="line QC">
+                <div class="caption">3. Team QC dengan Standar Kualitas Tinggi</div>
+            </div>
+        </div>
+
+
+        <h2 class="section-title">Hasil Produksi</h2>
+        <div class="image-grid">
+            <div class="image-card">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=500&q=80" alt="Koleksi 1">
+                <div class="caption">Luxury Wear Collection</div>
+            </div>
+            <div class="image-card">
+                <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=500&q=80" alt="Koleksi 2">
+                <div class="caption">Elegant Dress Edition</div>
+            </div>
+            <div class="image-card">
+                <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=500&q=80" alt="Koleksi 3">
+                <div class="caption">Modern Casual Outfit</div>
+            </div>
+        </div>
+
+
+        <h2 class="section-title">Hubungi & Kunjungi Kami</h2>
+        <div class="link-grid">
+            
+            <a href="https://maps.app.goo.gl/jhNBDJxemNRVQTWT7" target="_blank" class="link-card card-maps">
+                <i class="fa-solid fa-location-dot" style="color: #ea4335;"></i>
+                <h3>Alamat Workshop</h3>
+                <p>Klik untuk membuka rute dan lokasi resmi kami di Google Maps.</p>
+            </a>
+
+            <a href="www.tiktok.com/@berkahbersamagarmen" target="_blank" class="link-card card-tiktok">
+                <i class="fa-brands fa-tiktok" style="color: #000000;"></i>
+                <h3>TikTok Resmi</h3>
+                <p>Ikuti akun TikTok kami untuk melihat konten kreasi mode harian.</p>
+            </a>
+
+            <a href="https://wa.me/6285711168057?text=Halo%20BBGM,%20saya%20ingin%20berkonsultasi%20mengenai%20fashion" target="_blank" class="link-card card-wa">
+                <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
+                <h3>WhatsApp Bisnis</h3>
+                <p>Hubungi admin kami langsung untuk pemesanan atau konsultasi kilat.</p>
+            </a>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 CV. Berkah Bersama Gemilang Makmur. All Rights Reserved.</p>
+    </footer>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Durasi Splash Screen tampil (2000 milidetik = 2 detik)
+            const waktuTampil = 2000; 
+
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                
+                // Mulai transisi menghilangkan splash screen
+                splash.classList.add('fade-out');
+                
+                // Menampilkan konten utama dan mengaktifkan scroll halaman kembali
+                document.body.classList.add('content-visible');
+                document.body.style.overflow = 'auto';
+                
+            }, waktuTampil);
+        });
+    </script>
+</body>
+</html>
